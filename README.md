@@ -1,24 +1,21 @@
+![CI](https://github.com/Hanningtone03/build-your-own-http-server/actions/workflows/ci.yml/badge.svg)
+
 # Build Your Own HTTP Server
 
-A raw HTTP/1.1 server built from scratch in Node.js using only TCP sockets — no Express, no frameworks, no `http` module.
+A raw HTTP/1.1 server in Node.js using TCP sockets; no Express, no frameworks, no `http` module.
 
 ## How it works
 
-Most developers use frameworks like Express without understanding what happens underneath. This project implements the core of what those frameworks do:
-
-- Opens a raw TCP socket and listens for connections
-- Parses incoming HTTP requests manually (method, path, headers, body)
-- Routes requests to the correct handler based on method and path
-- Builds a valid HTTP response string and sends it back
+Opening a TCP socket, reading raw bytes, parsing HTTP manually, routing by path, building a response string and writing it back. No abstractions.
 
 ## Project structure
 
 ```
 src/
-├── server.js          # TCP server — listens for connections
-├── requestParser.js   # Parses raw HTTP request text into an object
-├── router.js          # Maps URL paths to handler functions
-└── responseBuilder.js # Builds valid HTTP response strings
+├── server.js
+├── requestParser.js
+├── router.js
+└── responseBuilder.js
 ```
 
 ## Running locally
@@ -27,18 +24,18 @@ src/
 node src/server.js
 ```
 
-Then open your browser at `http://localhost:4221`
+Open `http://localhost:4221` in browser.
 
 ## Routes
 
 | Method | Path | Response |
 |--------|------|----------|
-| GET | `/` | 200 - Welcome message |
-| GET | `/about` | 200 - About message |
-| ANY | `*` | 404 - Not Found |
+| GET | `/` | 200 |
+| GET | `/about` | 200 |
+| ANY | `*` | 404 |
 
 ## Tech
 
 - Node.js
-- `net` module (raw TCP sockets)
+- `net` module
 - No external dependencies
